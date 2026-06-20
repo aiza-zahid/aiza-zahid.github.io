@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aiza Zahid — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1A3A5C;
+      --ink:    #1C2833;
+      --mid:    #5D6D7E;
+      --soft:   #A9B7C4;
+      --rule:   #D5DCE3;
+      --bg:     #F8F9FA;
+      --white:  #FFFFFF;
+      --accent: #2471A3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(248,249,250,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 8vw;
+      height: 58px;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 100px 8vw 60px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--navy);
+      max-width: 14ch;
+      margin-bottom: 1.6rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 52ch;
+      margin-bottom: 2.4rem;
+      font-weight: 300;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.75rem 2rem;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .hero-scroll {
+      margin-top: 4rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      color: var(--soft);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: var(--soft);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 90px 8vw;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 1.4rem;
+    }
+    .about-text {
+      color: var(--mid);
+      font-weight: 300;
+      font-size: 0.97rem;
+      margin-bottom: 1rem;
+    }
+
+    /* right column — detail cards */
+    .detail-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+    .detail-card {
+      border-left: 2px solid var(--accent);
+      padding: 0.8rem 1.2rem;
+      background: var(--white);
+    }
+    .detail-card-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 0.3rem;
+    }
+    .detail-card-value {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .skill-item {
+      background: var(--white);
+      padding: 1.4rem 1.6rem;
+      transition: background 0.18s;
+    }
+    .skill-item:hover { background: #EAF2FA; }
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .skill-level {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .skill-bar-track {
+      height: 2px;
+      background: var(--rule);
+      margin-top: 0.7rem;
+    }
+    .skill-bar-fill {
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 0; }
+    .edu-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .edu-item:first-child { border-top: 1px solid var(--rule); }
+    .edu-year {
+      font-size: 0.8rem;
+      color: var(--soft);
+      font-weight: 400;
+      padding-top: 0.2rem;
+    }
+    .edu-degree {
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .edu-school {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .edu-detail {
+      font-size: 0.82rem;
+      color: var(--soft);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .exp-item:first-child { border-top: 1px solid var(--rule); }
+    .exp-period {
+      font-size: 0.8rem;
+      color: var(--soft);
+      padding-top: 0.2rem;
+    }
+    .exp-role {
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+    .exp-company {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .exp-bullets { padding-left: 1rem; }
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--mid);
+      margin-bottom: 0.35rem;
+      font-weight: 300;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      max-width: 560px;
+    }
+    .contact-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .contact-sub {
+      font-size: 0.95rem;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.9rem 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 8vw;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      color: var(--soft);
+    }
+    .footer-note {
+      font-size: 0.75rem;
+      color: var(--soft);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .edu-item, .exp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Aiza Zahid</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">CS Student &amp; Aspiring Developer</p>
+    <h1>Building for the <em>web,</em> one line at a time.</h1>
+    <p class="hero-desc">
+      I'm Aiza Zahid, a Computer Science student with a passion for web development.
+      I work with HTML, CSS, and C++, and I'm actively looking for an internship
+      where I can contribute, learn, and grow.
+    </p>
+    <a href="#contact" class="hero-cta">Get in touch</a>
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      Scroll to explore
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About Me</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-heading">Curious mind, detail-oriented builder.</h2>
+        <p class="about-text">
+          I'm currently in my 6th semester of a Bachelor's in Computer Science at the
+          University of Education, Lahore. My interest in web development started with
+          learning HTML and CSS — the building blocks of everything we see on the internet.
+        </p>
+        <p class="about-text">
+          Alongside my studies, I've worked as a remote Customer Service Representative,
+          handling hundreds of interactions daily — which sharpened my communication,
+          patience, and problem-solving skills significantly.
+        </p>
+        <p class="about-text">
+          I'm looking for an internship where I can apply my technical knowledge to real
+          projects, learn from experienced developers, and take the next step in my career.
+        </p>
+      </div>
+      <div class="detail-cards">
+        <div class="detail-card">
+          <div class="detail-card-label">Degree</div>
+          <div class="detail-card-value">BSc Computer Science — 6th Semester</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-label">University</div>
+          <div class="detail-card-value">University of Education, Lahore</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-label">Location</div>
+          <div class="detail-card-value">Gujranwala, Pakistan</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-label">Availability</div>
+          <div class="detail-card-value">Open to Web Development Internships</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-label">Languages</div>
+          <div class="detail-card-value">Urdu (Native) &nbsp;·&nbsp; English (Proficient)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-name">HTML5</div>
+        <div class="skill-level">Foundational</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">CSS3</div>
+        <div class="skill-level">Foundational</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">C++</div>
+        <div class="skill-level">Intermediate</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Java</div>
+        <div class="skill-level">Basic</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">MS Office</div>
+        <div class="skill-level">Proficient</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Communication</div>
+        <div class="skill-level">Strong</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Problem Solving</div>
+        <div class="skill-level">Growing</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Leadership</div>
+        <div class="skill-level">Experienced</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-year">2022 – Present</div>
+        <div>
+          <div class="edu-degree">BSc Computer Science</div>
+          <div class="edu-school">University of Education, Township Campus — Lahore</div>
+          <div class="edu-detail">Currently in 6th Semester</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">FSc</div>
+        <div>
+          <div class="edu-degree">Intermediate — Pre-Engineering</div>
+          <div class="edu-school">Punjab College for Women, Gujranwala</div>
+          <div class="edu-detail">81% — BISE Gujranwala</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2020</div>
+        <div>
+          <div class="edu-degree">Matriculation (SSC) — Computer Science</div>
+          <div class="edu-school">BISE Gujranwala</div>
+          <div class="edu-detail">89%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Experience</p>
+    <div>
+      <div class="exp-item">
+        <div class="exp-period">2025 – Present</div>
+        <div>
+          <div class="exp-role">Customer Service Representative</div>
+          <div class="exp-company">Remote</div>
+          <ul class="exp-bullets">
+            <li>Managed 750+ customer interactions daily using a soundboard system.</li>
+            <li>Resolved inquiries and communicated service information clearly under pressure.</li>
+            <li>Developed strong multitasking and time management skills in a remote environment.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">2022 – 2023</div>
+        <div>
+          <div class="exp-role">Home Tutor</div>
+          <div class="exp-company">Self-Employed</div>
+          <ul class="exp-bullets">
+            <li>Taught Mathematics, English, and Computer Science to Grade 5–8 students.</li>
+            <li>Designed lesson plans that improved student understanding and academic results.</li>
+            <li>Built strong communication and mentoring skills through one-on-one teaching.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-inner">
+      <h2 class="contact-heading">Let's work together.</h2>
+      <p class="contact-sub">
+        I'm actively seeking a web development internship. If you think I'd be a good fit
+        for your team, I'd love to hear from you.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:aizazahid0@gmail.com" class="contact-link">
+          <span class="contact-icon">✉</span>
+          aizazahid0@gmail.com
+        </a>
+        <a href="tel:+923124359470" class="contact-link">
+          <span class="contact-icon">☎</span>
+          +92-312-4359470
+        </a>
+        <a href="#" class="contact-link" style="color:#A9B7C4; pointer-events:none;">
+          <span class="contact-icon">in</span>
+          LinkedIn — add your profile URL here
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Aiza Zahid</span>
+    <span class="footer-note">Designed &amp; built with HTML &amp; CSS &nbsp;·&nbsp; 2025</span>
+  </footer>
+
+</body>
+</html>
